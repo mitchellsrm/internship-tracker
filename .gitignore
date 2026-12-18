@@ -1,0 +1,12 @@
+# Your own data never leaves your computer and is never committed.
+my-data/
+__pycache__/
+*.pyc
+.DS_Store
+.impeccable/review/
+.impeccable/questions/
+.impeccable/build/
+node_modules/
+tests/out/
+Start Internship Tracker.command
+Start Internship Tracker.bat

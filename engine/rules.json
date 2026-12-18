@@ -1,0 +1,73 @@
+{
+ "_note": "Writing rules for tailored CVs and cover letters. banned_words and forbidden are failures, ai_tells are warnings. Case-insensitive; banned_words match as word prefixes.",
+ "banned_words": [
+  "delv",
+  "navigat",
+  "landscape",
+  "it's worth noting",
+  "furthermore",
+  "moreover",
+  "tapestry",
+  "multifaceted",
+  "robust",
+  "leverag",
+  "foster",
+  "unpack",
+  "nuance",
+  "holistic",
+  "paradigm"
+ ],
+ "ai_tells": [
+  "spearhead",
+  "passionate",
+  "results-driven",
+  "proven track record",
+  "seamless",
+  "cutting-edge",
+  "meticulous",
+  "utilis",
+  "utiliz",
+  "fast-paced",
+  "detail-oriented",
+  "team player",
+  "synerg",
+  "hard-working",
+  "hardworking",
+  "go-getter",
+  "showcas",
+  "a testament",
+  "honed",
+  "adept at",
+  "excellent communication",
+  "strong communication",
+  "dynamic",
+  "innovative",
+  "wide range",
+  "diverse range",
+  "successfully",
+  "effectively"
+ ],
+ "forbidden": [
+  {
+   "pattern": "[​‌‍﻿]",
+   "msg": "zero-width characters"
+  }
+ ],
+ "qualifiers": [
+  "team",
+  "group",
+  "contributed",
+  "helped",
+  "assisted",
+  "supported",
+  "part of",
+  "co-",
+  "basic",
+  "prototype",
+  "introductory",
+  "planned",
+  "pilot",
+  "draft",
+  "jointly"
+ ]
+}
