@@ -204,9 +204,9 @@ class Handler(BaseHTTPRequestHandler):
             return store.save("settings", s) and {"ok": True}
         if path == "/api/test-key":
             key = str(d.get("key", "")).strip()
-            if not re.match(r"^[\w-]{20,}$", key):
+            if not re.match(r"^[\w.-]{20,}$", key):
                 raise gemini.AIError("key", "That doesn't look like a whole key. Keys are one long line of letters "
-                                            "and numbers, usually starting with AIza.")
+                                            "and numbers, usually starting with AIza or AQ.")
             res = gemini.test_key(key)
             s = store.load("settings")
             s.update(api_key=key, model=res["model"], search_ok=res["search_ok"], mode="auto")

@@ -198,7 +198,7 @@ This is built to be **for good, for free, forever, without data extraction.**
 | `No such file or directory` after `cd ~/internship-tracker-main` | The download or unzip step didn't finish. Run the three lines from step 3 again. |
 | The browser didn't open | Open it yourself and go to **http://localhost:8000**. If the Terminal says a different number, such as 8001, use that. |
 | "The app on your computer isn't answering" | The Terminal or PowerShell window was closed. Start it again (section 4) and reload the page. |
-| "Google didn't accept this key" | Copy the whole key again from Google AI Studio. It usually starts with `AIza`. Or make a new key there. |
+| "Google didn't accept this key" | Copy the whole key again from Google AI Studio. It usually starts with `AIza` or `AQ.`. Or make a new key there. |
 | "Paused: the free allowance is used up" | Nothing to do. It carries on by itself after the daily reset while the app is open. You can also switch to copy and paste on the *AI connection* page. |
 | "Web search isn't available on your key" | Search steps switch to copy and paste. Paste each search prompt into the [Gemini app](https://gemini.google.com/app), which can search the web, and paste its reply back. |
 | A certificate or SSL error on a Mac | Run `open "/Applications/Python 3.13/Install Certificates.command"`, changing 3.13 to your version. The app also tries to fix this by itself. |

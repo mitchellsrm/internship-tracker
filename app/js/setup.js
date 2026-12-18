@@ -391,7 +391,7 @@ function ai(card, d, idx) {
       h('li', {}, h('div', { class: 'stack' }, h('p', {}, h('a', { href: 'https://aistudio.google.com/app/apikey', target: '_blank', rel: 'noopener noreferrer' }, 'Open Google AI Studio\u2019s key page', h('span', { class: 'visually-hidden' }, ' (opens in a new tab)')), ' and sign in with any Google account. A Gmail account is fine.'))),
       h('li', {}, h('div', { class: 'stack' }, h('p', {}, 'If Google asks, accept the terms. Then press ', h('strong', {}, 'Create API key'), '. If it asks for a project, pick the one it offers or let it make one.'),
         h('div', { class: 'mock-ui', 'aria-hidden': 'true' }, 'Google AI Studio \u203a API keys', h('span', { class: 'fake-btn' }, 'Create API key')))),
-      h('li', {}, h('p', {}, 'Copy the key it shows you. It is one long line, usually starting with ', h('strong', {}, 'AIza'), '. It costs nothing: don\u2019t add a payment card.')),
+      h('li', {}, h('p', {}, 'Copy the key it shows you. It is one long line, usually starting with ', h('strong', {}, 'AIza'), ' or ', h('strong', {}, 'AQ.'), '. It costs nothing: don\u2019t add a payment card.')),
       h('li', {}, h('div', { class: 'stack' }, field('key', 'Paste your key here', key, 'Saved only in the my-data folder on this computer. It goes to nobody but Google.'),
         h('div', { class: 'actions' }, test, show), result))),
     h('details', {}, h('summary', { class: 'btn btn-quiet' }, 'What Google sees, and the free allowance'),
