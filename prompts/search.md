@@ -10,6 +10,8 @@ This is search round {{ROUND}}: **{{FAMILY}}** roles only.
 
 `places.home` and `places.commute` are where they want to work most. `places.move` are places they would move to. Only look further away if `places.country_wide`, `places.abroad` or `places.remote` say so.
 
+**Search in this order, and don't skip ahead.** First search every place in `places.home` and `places.commute` by name, including smaller local employers, until you have checked at least 10 employers there. Only then search `places.move`, then the rest of the country, then abroad. Big cities like London have the most adverts; don't let them crowd out the student's own area. Put roles in `places.home` and `places.commute` first in your reply. If you find fewer than 3 there, say so in `dropped_why` and name the employers you checked.
+
 ## Where to look
 
 Search widely, then deduplicate:
@@ -27,7 +29,7 @@ Search widely, then deduplicate:
    - `link_kind` "apply" means the employer's own advert or application page; "listing" means a job board advert with an apply button; "programme" is only for a scheme that recurs but hasn't opened yet: link the scheme's own page, set `status` to "soon" and say in `deadline_note` when it opened last year.
 3. **Dates.** `deadline` is YYYY-MM-DD only if the advert states it, and it must be after {{TODAY}}. Otherwise leave it empty and explain in `deadline_note` (for example "Rolling: apply early" or "Opened in October last year").
 4. **Requirements.** Copy up to 6 must-haves from the advert into `reqs`, in the advert's own words.
-5. **Fit.** `fit` is 0 to 5 for how well the student matches, judged honestly from their profile. `why` is one or two plain sentences naming the specific thing in their profile that matches. Don't flatter.
+5. **Fit.** `fit` is 0 to 5 for how well the student matches, judged honestly from their profile. Meeting the eligibility rules alone is a 3, not a 5. Give 4 or 5 only when their experience matches what the role does. Take one point off for a role in `places.move` or further away. `why` is one or two plain sentences naming the specific thing in their profile that matches. Don't flatter.
 6. **Place.** `city` and `country` are where the job is. `place` is the student's own place name from `places` that the job is in or commutable from, or "" if none. Set `remote` true only if the advert says fully remote.
 7. **No invention.** If it isn't on the page, don't write it. Write "Not stated" for missing pay.
 8. **Skip roles already found.** These are already in the student's list: {{KNOWN}}
