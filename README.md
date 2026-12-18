@@ -112,7 +112,19 @@ cd ~/internship-tracker-main && python3 start.py
 
 ### Prefer git?
 
-`git clone https://github.com/mitchellsrm/internship-tracker.git`, then run `python3 start.py` (or `py start.py` on Windows) inside the folder.
+Mac or Linux, copy this one line:
+
+```
+cd ~ && git clone https://github.com/mitchellsrm/internship-tracker.git && cd internship-tracker && python3 start.py
+```
+
+Windows (PowerShell):
+
+```
+cd ~; git clone https://github.com/mitchellsrm/internship-tracker.git; cd internship-tracker; py start.py
+```
+
+To start it again later: `cd ~/internship-tracker && python3 start.py` (Windows: `cd ~\internship-tracker; py start.py`).
 
 ---
 
