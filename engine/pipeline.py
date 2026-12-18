@@ -272,6 +272,12 @@ def merge_roles(new_roles):
 
 def _apply_search(task, text, sources):
     data = jsonfix.extract(text)
+    if not data.get("roles") and re.search(r"(search|brows|internet|web|online)\w*\W+(\w+\W+){0,4}(unavailable|not available|disabled|can.?t|cannot|unable|no access)|"
+                                           r"(unavailable|cannot|can.?t|unable|no access)\W+(\w+\W+){0,4}(search|brows|internet|web)",
+                                           str(data.get("dropped_why", "")) + " " + text[:2000], re.I):
+        # the chat it was pasted into couldn't search, so an empty list means nothing: keep the step open
+        raise jsonfix.NotJSON("That chat couldn't search the web, so it found nothing. Paste the same prompt into "
+                              "gemini.google.com or ChatGPT (with Search switched on) and paste its answer here.")
     places, home_countries = bands()
     fam = task["meta"].get("family", "")
     roles = [x for x in (normalise_role(r, fam, places, home_countries) for r in data.get("roles", [])) if x]
