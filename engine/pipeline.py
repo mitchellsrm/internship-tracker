@@ -141,17 +141,41 @@ def plan_evidence():
     return add_task("evidence", "Read your CV", template("evidence", CV_TEXT=cv))
 
 
+def search_places(p=None):
+    """Every place a search round must cover, by the names the person gave in setup."""
+    pl = (p or public_profile()).get("places", {}) or {}
+    out = [x for x in [pl.get("home", "")] + list(pl.get("commute", [])) + list(pl.get("move", [])) if x]
+    country = ((p or public_profile()).get("rights", {}).get("work_rights") or ["the country"])[0]
+    if pl.get("country_wide"):
+        out.append(f"Rest of {country}")
+    if pl.get("abroad"):
+        out.append("Abroad")
+    if pl.get("remote"):
+        out.append("Remote")
+    seen, res = set(), []
+    for x in out:
+        if x.lower() not in seen:
+            seen.add(x.lower())
+            res.append(x)
+    return res
+
+
+def search_prompt(fam, rnd, places, focus=""):
+    p = public_profile()
+    known = [f"{r['company']}: {r['title']}" for r in store.load("roles")["roles"]]
+    return template("search", TODAY=today(), ROUND=rnd, FAMILY=fam, PROFILE=p, FOCUS=focus,
+                    PLACES=", ".join(places), KNOWN=json.dumps(known[-120:], ensure_ascii=False) if known else "none yet",
+                    COUNT=str(p.get("wants", {}).get("per_round", 12)))
+
+
 def plan_search():
     p = public_profile()
     kinds = p.get("wants", {}).get("kinds") or ["internship"]
-    count = str(p.get("wants", {}).get("per_round", 12))
-    known = [f"{r['company']}: {r['title']}" for r in store.load("roles")["roles"]]
+    places = search_places(p)
     made = []
     for i, fam in enumerate(kinds, 1):
-        prompt = template("search", TODAY=today(), ROUND=f"{i} of {len(kinds)}", FAMILY=fam, PROFILE=p,
-                          KNOWN=json.dumps(known[-120:], ensure_ascii=False) if known else "none yet",
-                          COUNT=count)
-        made.append(add_task("search", f"Search: {fam}", prompt, search=True, meta={"family": fam}))
+        made.append(add_task("search", f"Search: {fam}", search_prompt(fam, f"{i} of {len(kinds)}", places),
+                             search=True, meta={"family": fam, "places": places}))
     return made
 
 
@@ -291,8 +315,24 @@ def _apply_search(task, text, sources):
                           "problem": checked[r["id"]]["note"]} for r in bad]),
                  search=True, meta={"ids": [r["id"] for r in bad]})
     ok = sum(1 for r in added if checked.get(r["id"], {}).get("status") == "ok")
+    # every place must have been searched: anything skipped or thin goes back as its own round
+    need = task["meta"].get("places") or search_places()
+    done = {}
+    for c in data.get("coverage") or []:
+        if isinstance(c, dict) and c.get("place"):
+            emp = c.get("employers_checked") or []
+            done[str(c["place"]).strip().lower()] = len(emp) if isinstance(emp, list) else 0
+    missed = [x for x in need if done.get(x.lower(), 0) < 5]
+    again = ""
+    if missed and task["meta"].get("pass", 1) < 3:
+        nxt = task["meta"].get("pass", 1) + 1
+        focus = ("**This round only covers places the last round skipped or barely searched: "
+                 + ", ".join(missed) + ".** Search each of them thoroughly, including the fringe options below.")
+        add_task("search", f"Search again: {fam} in {', '.join(missed)}", search_prompt(fam, f"follow-up {nxt - 1}", missed, focus),
+                 search=True, meta={"family": fam, "places": missed, "pass": nxt})
+        again = f" {', '.join(missed)} weren't searched properly, so that goes back as its own step."
     return (f"{n_of(len(added), 'new role')} for {fam}; {n_of(ok, 'link')} confirmed" +
-            (f", {len(bad)} sent back to be fixed" if bad else "") + ".")
+            (f", {len(bad)} sent back to be fixed" if bad else "") + "." + again)
 
 
 def check_links(ids):

@@ -1,4 +1,5 @@
 """Unit tests for the engine. Run: python3 tests/run.py unit"""
+import json
 import os
 import sys
 import tempfile
@@ -85,6 +86,33 @@ class PDF(unittest.TestCase):
             data = f.read()
         self.assertTrue(data.startswith(b"%PDF-1.4"))
         self.assertTrue(data.rstrip().endswith(b"%%EOF"))
+
+
+
+
+
+class SearchCoverage(unittest.TestCase):
+    def test_skipped_places_go_back_as_a_new_round(self):
+        import tempfile
+        from engine import store, pipeline
+        old = store.DATA
+        store.DATA = tempfile.mkdtemp()
+        try:
+            store.save("profile", {"study": {"degree": "Business"}, "wants": {"kinds": ["Consulting"]},
+                                   "places": {"home": "Edinburgh", "commute": ["Glasgow"], "move": ["London"]},
+                                   "rights": {"work_rights": ["United Kingdom"]}})
+            pipeline.plan_search()
+            t = pipeline.tasks()[0]
+            self.assertIn("Edinburgh, Glasgow, London", t["prompt"])
+            ans = json.dumps({"roles": [], "coverage": [{"place": "Edinburgh", "employers_checked": list("ABCDE")},
+                                                       {"place": "London", "employers_checked": list("ABCDEF")}]})
+            pipeline.apply_answer(t, ans)
+            follow = [x for x in pipeline.tasks() if x["title"].startswith("Search again")]
+            self.assertEqual(len(follow), 1)
+            self.assertEqual(follow[0]["meta"]["places"], ["Glasgow"])
+            self.assertIn("places the last round skipped", follow[0]["prompt"])
+        finally:
+            store.DATA = old
 
 
 if __name__ == "__main__":

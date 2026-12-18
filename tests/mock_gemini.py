@@ -44,7 +44,13 @@ def answer(prompt):
                                 {"id": "Q2", "about": "E2", "question": "Which tools did you use for circuit design?", "example": "KiCad"}]})
     if "search round" in prompt:
         fam = re.search(r"\*\*(.+?)\*\* roles only", prompt).group(1)
-        return "Here you go!\n" + J(roles_for(fam)) + "\nChecked 9, dropped 6."
+        out = roles_for(fam)
+        m = re.search(r"even when you find nothing there: (.+?)\. For each one", prompt)
+        places = m.group(1).split(", ") if m else []
+        # leave the last place thin on the first pass so the follow-up round is exercised
+        out["coverage"] = [{"place": p, "employers_checked": ["A", "B", "C", "D", "E"] if (i < len(places) - 1 or "follow-up" in prompt) else ["A"], "found": 1}
+                           for i, p in enumerate(places)]
+        return "Here you go!\n" + J(out) + "\nChecked 9, dropped 6."
     if "failed an automatic check" in prompt:
         ids = re.findall(r'"id": "([a-z0-9-]+)"', prompt)
         return J({"fixes": [{"id": i, "link": f"http://127.0.0.1:{PORT}/jobs/fixed-{i}", "link_kind": "apply"} for i in ids]})
